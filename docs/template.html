@@ -47,6 +47,7 @@
 .seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 14px/1 var(--sans);cursor:pointer}
 .seg button span{font-weight:400;opacity:.8}
 .seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+@media (max-width:640px){.seg{border-radius:14px;width:100%}.seg button{border-radius:10px;flex:1 1 auto;text-align:left}}
 .n{font-family:var(--mono);font-size:13px}
 .tag{font:400 12px/1 var(--mono);border:1px solid var(--rule);border-radius:999px;padding:4px 8px;white-space:nowrap}
 .tx{max-width:340px}.ch{font-size:13px;color:var(--ink-2);margin-top:4px}
@@ -102,7 +103,7 @@
 .tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;align-content:start;border:1px solid var(--rule);border-radius:12px;background:var(--paper);padding:14px 16px;min-height:118px}
 .tile:hover{border-color:var(--ink-2)}
 .tile:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.tile.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tile.sel,.tile[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .tile b{font:300 20px/1.2 var(--serif)}
 .tn{font:400 12px/1 var(--mono);color:var(--ink-2)}
 .tm{font-size:13px;color:var(--ink-2)}
@@ -143,6 +144,10 @@ tr.tot td{font-weight:500}
 #cases details p{font-size:13px;margin:6px 0 0;max-width:30em}
 @media (max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.sbar{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:1fr}.pad{padding:16px 18px}.strip50{grid-template-columns:repeat(25,minmax(0,1fr))}}
+.nw{white-space:nowrap}
+.lanewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){.lanewrap .lanes{min-width:720px}}
+.more{margin-top:16px;cursor:pointer;background:var(--paper);font:500 14px/1 var(--sans)}
 </style></head><body><main>
 <div id="app"><noscript>This page needs JavaScript to draw the console. The numbers are in docs/data.json.</noscript></div>
 </main>

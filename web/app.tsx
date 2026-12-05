@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 
 type Route = "shadow" | "guardrail" | "audited" | "autonomous";
 interface LaneStep { id: string; date: string; route: Route; match: boolean; level: number; event: "promoted" | "demoted" | null; escaped: boolean }
-interface Lane { chapter: string; name: string; steps: LaneStep[]; finalState: string; firstPromoted: string | null; demotions: string[]; agreement8: number; checked: number; escaped: number; n: number }
+interface Lane { chapter: string; name: string; steps: LaneStep[]; finalState: string; lastWindow: number; firstPromoted: string | null; demotions: string[]; agreement8: number; checked: number; escaped: number; n: number }
 interface Policy { name: string; decisions: number; checkedByPerson: number; autonomous: number; escaped: number; promotions: number; demotions: number; checkedPct: number; lanes: Lane[] }
 interface Detail extends LaneStep { chapter: string; expert: string; code: string | null; confidence: string | null; product: string; description: string; origin: string | null; ruling: string; url: string; reason: string; disagree: boolean; runs: { run: number; code: string | null; confidence: string | null }[] }
 interface Data {
@@ -13,7 +13,9 @@ interface Data {
   policy: { window: number; promoteAt: number; auditEvery: number; demoteWindow: number; demoteMisses: number };
   agreementByRun: { run: number; rows: { chapter: string; name: string; n: number; at4: number; at6: number; at8: number; at10: number }[]; all: { n: number; at4: number; at6: number; at8: number; at10: number } }[];
   consistency: { cases: number; sameLine8: number } | null;
-  baseline: { agreement: { all: { n: number; at4: number; at6: number; at8: number; at10: number } }; totals: { checkedByPerson: number; autonomous: number; escaped: number; promotions: number; demotions: number; decisions: number }; autonomousAtEnd: string[] } | null;
+  slices: { name: string; n: number; match8: number; pct: number }[];
+  loose: { window: number; promoteAt: number };
+  baseline: { agreement: { all: { n: number; at4: number; at6: number; at8: number; at10: number } } } | null;
   comparison: Policy[];
   series: { month: string; decisions: number; autonomous: number; audited: number; guardrail: number; shadow: number; escaped: number }[];
   briefing: { title: string; lines: string[] };
@@ -77,7 +79,9 @@ function Lanes({ lanes, sel, onSel }: { lanes: Lane[]; sel: string; onSel: (c: s
 function App() {
   const [pi, setPi] = useState(data.comparison.length - 1);
   const [sel, setSel] = useState("84");
-  const [filter, setFilter] = useState<"all" | "miss" | "escaped" | "guard">("all");
+  const [filter, setFilterRaw] = useState<"all" | "miss" | "escaped" | "guard">("all");
+  const [shown, setShown] = useState(25);
+  const setFilter = (f: "all" | "miss" | "escaped" | "guard") => { setFilterRaw(f); setShown(25); };
   const p = data.comparison[pi];
   const lane = p.lanes.find((l) => l.chapter === sel)!;
   const main = data.comparison[data.comparison.length - 1];
@@ -99,7 +103,7 @@ function App() {
       </div>
 
       <section className="verdict" aria-labelledby="v-h">
-        <div className="vhead"><h2 id="v-h">Same {main.decisions} decisions, four ways to run them</h2><p>Match: <b>same 8-digit duty line as CBP</b></p></div>
+        <div className="vhead"><h2 id="v-h">Same {main.decisions} decisions, {data.comparison.length} ways to run them</h2><p>Match: <b>same 8-digit duty line as CBP</b></p></div>
         <div className="pad">
           <div className="seg" role="radiogroup" aria-label="How the operator is run">
             {data.comparison.map((c, i) => (
@@ -113,7 +117,8 @@ function App() {
                 <span className="tn">Chapter {l.chapter}</span>
                 <b>{SHORT[l.chapter]}</b>
                 <span className={"badge " + (l.finalState === "autonomous" ? "go" : "shadow")}>{l.finalState === "autonomous" ? "AUTONOMOUS" : "SHADOW"}</span>
-                <span className="tm">{l.checked} of {l.n} checked · {l.escaped} unchecked {l.escaped === 1 ? "miss" : "misses"}</span>
+                <span className="tm">{l.checked} of {l.n} checked, {l.escaped} unchecked {l.escaped === 1 ? "miss" : "misses"}</span>
+                {pi === data.comparison.length - 1 && <span className="tm">Last {data.policy.window} checks: {l.lastWindow} matched, bar is {data.policy.promoteAt}</span>}
               </button>
             ))}
           </div>
@@ -139,12 +144,12 @@ function App() {
         <div className="content">
           <h2 id="lanes">Every decision over time</h2>
           <p className="point">Each tick is one product, placed on its ruling date. Short ticks were checked by a person; tall ticks went out without one. Triangles mark a category going autonomous (up) or being handed back (down). Select a lane to open it above.</p>
-          <Lanes lanes={main.lanes} sel={sel} onSel={setSel} />
+          <div className="lanewrap"><Lanes lanes={main.lanes} sel={sel} onSel={setSel} /></div>
           <div className="legend inline">
             <span><i className="lg chk" />Checked, match</span><span><i className="lg chkmiss" />Checked, miss</span><span><i className="lg auto" />Unchecked, match</span><span><i className="lg esc" />Unchecked, miss</span><span><i className="lg aud" />Audited</span>
           </div>
 
-          <h2 id="briefing">This month's note to the VP of Operations</h2>
+          <h2 id="briefing">Monthly note to the ops lead</h2>
           <div className="brief">
             <h3>{data.briefing.title}</h3>
             {data.briefing.lines.map((l, i) => <p key={i}>{l}</p>)}
@@ -186,16 +191,29 @@ function App() {
           </div>
           {data.consistency && <p className="note">Across {data.runs.length} runs of the same {data.consistency.cases} products, the operator landed on the same duty line every time for {data.consistency.sameLine8}. The rest are the ones the disagreement guardrail sends to a person.</p>}
 
+          <h2 id="slices">Where the misses are</h2>
+          <p className="point">The operator's own signals sort its work. Products it called high confidence, and that landed on the same line in all {data.runs.length} runs, match CBP far more often than the rest. That slice is where autonomy would start; the rest is where a person's time pays off.</p>
+          <div className="scroll">
+            <table className="t">
+              <thead><tr><th>Slice</th><th className="r">Products</th><th className="r">Duty line matches</th><th className="r">Rate</th></tr></thead>
+              <tbody>
+                {data.slices.map((s) => (
+                  <tr key={s.name}><td>{s.name}</td><td className="r n">{s.n}</td><td className="r n">{s.match8}</td><td className="r n">{s.pct}%</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
           {data.baseline && (
             <>
               <h2 id="precedents">What the precedent file adds</h2>
               <p className="point">Each product is sent with eight earlier CBP rulings on similar products, found by text search and dated before its own ruling, the way a broker checks past rulings first. The same products run once without them.</p>
               <div className="scroll">
                 <table className="t">
-                  <thead><tr><th>Same {data.baseline.totals.decisions} products</th><th className="r">Duty line matches</th><th className="r">Checked by a person</th><th className="r">Unchecked misses</th><th className="r">Autonomous at the end</th></tr></thead>
+                  <thead><tr><th>Same {a1.all.n} products</th><th className="r">Heading (4)</th><th className="r">Duty line (8)</th><th className="r">Full code (10)</th></tr></thead>
                   <tbody>
-                    <tr><td>Without precedents</td><td className="r n">{data.baseline.agreement.all.at8}</td><td className="r n">{data.baseline.totals.checkedByPerson}</td><td className="r n">{data.baseline.totals.escaped}</td><td className="r n">{data.baseline.autonomousAtEnd.length} of 6</td></tr>
-                    <tr><td>With precedents (run 1, no repeat-run guardrail)</td><td className="r n">{a1.all.at8}</td><td className="r n">{data.comparison[2].checkedByPerson}</td><td className="r n">{data.comparison[2].escaped}</td><td className="r n">{data.comparison[2].lanes.filter((l) => l.finalState === "autonomous").length} of 6</td></tr>
+                    <tr><td>Without precedents</td><td className="r n">{data.baseline.agreement.all.at4}</td><td className="r n">{data.baseline.agreement.all.at8}</td><td className="r n">{data.baseline.agreement.all.at10}</td></tr>
+                    <tr><td>With precedents (run 1)</td><td className="r n">{a1.all.at4}</td><td className="r n">{a1.all.at8}</td><td className="r n">{a1.all.at10}</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -212,9 +230,9 @@ function App() {
             <table className="t" id="cases">
               <thead><tr><th>Ruling</th><th>Product</th><th>CBP</th><th>Operator</th><th>Route</th></tr></thead>
               <tbody>
-                {rows.map((d) => (
+                {rows.slice(0, shown).map((d) => (
                   <tr key={d.id}>
-                    <td className="n"><a href={d.url}>{d.ruling}</a><div className="ch">{d.date}</div></td>
+                    <td className="n nw"><a href={d.url}>{d.ruling}</a><div className="ch">{d.date}</div></td>
                     <td className="tx">{d.product}<details><summary>Description</summary><p>{d.description}{d.origin ? ` Origin: ${d.origin}.` : ""}</p><p className="ch">Operator: {d.reason}</p></details></td>
                     <td className="n">{d.expert}</td>
                     <td className="n">{d.code ?? "none"}<div className="ch">{d.level ? `${d.level} digits agree` : "heading differs"}{d.confidence ? `, ${d.confidence}` : ""}</div></td>
@@ -224,11 +242,14 @@ function App() {
               </tbody>
             </table>
           </div>
+          {rows.length > shown && (
+            <button type="button" className="pill more" onClick={() => setShown(shown + 50)}>Show {Math.min(50, rows.length - shown)} more of {rows.length - shown}</button>
+          )}
         </div>
 
         <aside className="side" aria-label="About this build">
           <nav aria-label="On this page">
-            <a href="#lanes">Every decision over time</a><a href="#briefing">Monthly note</a><a href="#rule">The rule</a><a href="#agreement">Agreement by chapter</a>{data.baseline && <a href="#precedents">Precedent file</a>}<a href="#decisions">Every decision</a>
+            <a href="#lanes">Every decision over time</a><a href="#briefing">Monthly note</a><a href="#rule">The rule</a><a href="#agreement">Agreement by chapter</a><a href="#slices">Where the misses are</a>{data.baseline && <a href="#precedents">Precedent file</a>}<a href="#decisions">Every decision</a>
           </nav>
           <div>
             <h3>Data</h3>

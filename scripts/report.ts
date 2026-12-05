@@ -42,14 +42,36 @@ const baseline = cold
   : null;
 
 // 2. Policies compared on the same decisions
+const LOOSE = { window: 12, promoteAt: 11 };
 const policies: Policy[] = [
   { ...LADDER, name: "Check every decision", neverAutonomous: true, guardDisagreement: false, guardLowConfidence: false },
-  { ...LADDER, name: "One switch for the whole operator", perChapter: false, guardDisagreement: false, guardLowConfidence: false },
-  { ...LADDER, name: "Per-category ladder, no guardrails", guardDisagreement: false, guardLowConfidence: false },
-  { ...LADDER, guardDisagreement: runs.size >= 2 },
+  { ...LADDER, ...LOOSE, name: "One switch, 11 of last 12", perChapter: false, guardDisagreement: false, guardLowConfidence: false },
+  { ...LADDER, ...LOOSE, name: "Per category, 11 of last 12", guardDisagreement: false, guardLowConfidence: false },
+  { ...LADDER, ...LOOSE, name: "Per category, 11 of 12, guardrails", guardDisagreement: runs.size >= 2 },
+  { ...LADDER, name: "Per category, 19 of 20, guardrails", guardDisagreement: runs.size >= 2 },
 ];
 const replays: Replay[] = policies.map((p) => replay(cases, runs, p));
 const main = replays[replays.length - 1];
+
+// 2b. Where the misses are: slices by the operator's own signals (run 1 confidence, agreement across runs)
+const sameLine = (id: string) => {
+  const codes = [...runs.values()].map((m) => (m.get(id)?.code ?? "x").replace(/\D/g, "").slice(0, 8));
+  return codes.every((x) => x === codes[0]);
+};
+const r1 = runs.get(1)!;
+const sliceDefs: [string, (c: Case) => boolean][] = [
+  ["High confidence, all runs on the same line", (c) => r1.get(c.id)?.confidence === "high" && sameLine(c.id)],
+  ["Medium confidence, all runs on the same line", (c) => r1.get(c.id)?.confidence === "medium" && sameLine(c.id)],
+  ["Low confidence, all runs on the same line", (c) => r1.get(c.id)?.confidence === "low" && sameLine(c.id)],
+  ["Runs landed on different lines", (c) => !sameLine(c.id)],
+];
+const slices = sliceDefs.map(([name, f]) => {
+  const cs = cases.filter(f);
+  const m = cs.filter((c) => agreement(r1.get(c.id)?.code ?? null, c.expert) >= 8).length;
+  return { name, n: cs.length, match8: m, pct: pct(m, cs.length) };
+});
+// Distance to the bar: each chapter's last `window` checked decisions under the shipped ladder
+const shipped = policies[policies.length - 1];
 
 // 3. Month-by-month series for the ladder
 const months = [...new Set(main.steps.map((s) => s.date.slice(0, 7)))].sort();
@@ -77,6 +99,7 @@ function lanesFor(r: Replay) {
       name: CHAPTERS[ch],
       steps: ss.map((s) => ({ id: s.id, date: s.date, route: s.route, match: s.match, level: s.level, event: s.event, escaped: s.escaped })),
       finalState: st,
+      lastWindow: ss.slice(-shipped.window).filter((s) => s.match).length,
       firstPromoted: ss.find((s) => s.event === "promoted")?.date ?? null,
       demotions: ss.filter((s) => s.event === "demoted").map((s) => s.date),
       agreement8: ss.filter((s) => s.level >= 8).length,
@@ -127,7 +150,9 @@ const data = {
   runs: [...runs.keys()],
   selection,
   spend,
-  policy: LADDER,
+  policy: shipped,
+  loose: LOOSE,
+  slices,
   agreementByRun,
   baseline,
   consistency: runs.size >= 2
@@ -139,4 +164,4 @@ const data = {
   detail,
 };
 writeFileSync("docs/data.json", JSON.stringify(data) + "\n");
-console.log(JSON.stringify({ baseline: baseline && { all: baseline.agreement.all, totals: baseline.totals, autonomousAtEnd: baseline.autonomousAtEnd }, agreement: agreementByRun.map((a) => ({ run: a.run, ...a.all })), comparison: data.comparison.map(({ lanes: _l, ...c }) => c), lanes: lanes.map((l) => [l.chapter, l.finalState, l.firstPromoted, l.demotions.length, `${l.agreement8}/${l.n}`]), consistency: data.consistency, briefing }, null, 1));
+console.log(JSON.stringify({ slices, baseline: baseline && { all: baseline.agreement.all, totals: baseline.totals, autonomousAtEnd: baseline.autonomousAtEnd }, agreement: agreementByRun.map((a) => ({ run: a.run, ...a.all })), comparison: data.comparison.map(({ lanes: _l, ...c }) => c), lanes: lanes.map((l) => [l.chapter, l.finalState, l.firstPromoted, l.demotions.length, `${l.agreement8}/${l.n}`]), consistency: data.consistency, briefing }, null, 1));

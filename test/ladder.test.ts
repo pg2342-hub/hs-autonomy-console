@@ -13,9 +13,16 @@ const runsFrom = (cases: Case[], code: (c: Case, i: number) => string, confidenc
   cases.forEach((c, i) => m.set(c.id, { id: c.id, run: 1, code: code(c, i), confidence, reason: "", inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, status: "ok" }));
   return new Map([[1, m]]);
 };
-const noGuard: Policy = { ...LADDER, guardDisagreement: false };
+const noGuard: Policy = { ...LADDER, window: 12, promoteAt: 11, guardDisagreement: false };
 
 describe("autonomy ladder", () => {
+  it("ships with a 19-of-20 bar", () => {
+    expect([LADDER.window, LADDER.promoteAt]).toEqual([20, 19]);
+    const cases = mk(25);
+    const r = replay(cases, runsFrom(cases, (c, i) => (i === 5 ? "9999.99.9999" : c.expert)), { ...LADDER, guardDisagreement: false });
+    expect(r.steps.findIndex((s) => s.event === "promoted")).toBe(19);
+  });
+
   it("stays in shadow until the window fills, then promotes", () => {
     const cases = mk(20);
     const r = replay(cases, runsFrom(cases, (c) => c.expert), noGuard);

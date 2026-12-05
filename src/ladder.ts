@@ -28,8 +28,8 @@ export interface Policy {
 export const LADDER: Policy = {
   name: "Per-category ladder with guardrails",
   matchLevel: 8,
-  window: 12,
-  promoteAt: 11,
+  window: 20,
+  promoteAt: 19,
   auditEvery: 3,
   demoteWindow: 6,
   demoteMisses: 2,
