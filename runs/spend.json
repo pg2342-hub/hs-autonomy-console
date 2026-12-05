@@ -1,0 +1,20 @@
+{
+ "entries": [
+  {
+   "batch": "msgbatch_01PxfTHimsnWU8avzDY2zWbK",
+   "date": "2026-12-05",
+   "runs": [
+    0
+   ],
+   "cases": 20,
+   "requests": 20,
+   "tokens": {
+    "input": 14603,
+    "output": 12922,
+    "cacheRead": 0
+   },
+   "usd": 0.16
+  }
+ ],
+ "totalUsd": 0.16
+}

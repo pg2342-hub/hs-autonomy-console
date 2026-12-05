@@ -1,0 +1,228 @@
+{
+ "model": "claude-opus-5-5",
+ "batch": "msgbatch_01PxfTHimsnWU8avzDY2zWbK",
+ "recorded": "2026-12-05T01:09:21.448Z",
+ "cases": 20,
+ "decisions": [
+  {
+   "id": "N344607-1",
+   "run": 0,
+   "inputTokens": 744,
+   "outputTokens": 888,
+   "cacheReadTokens": 0,
+   "code": "9403.20.0090",
+   "confidence": "medium",
+   "reason": "A folding cot is a bed, so it falls under heading 9403 as metal furniture; the steel tube frame gives its essential character over the incorporated foam pad. Because it is made for FEMA shelters rather than household or office use, the 'other' statistical suffix applies, though that last split is inferred from the stated end user.",
+   "status": "ok"
+  },
+  {
+   "id": "N345770-1",
+   "run": 0,
+   "inputTokens": 729,
+   "outputTokens": 681,
+   "cacheReadTokens": 0,
+   "code": "3926.30.5000",
+   "confidence": "medium",
+   "reason": "The article is a molded nylon threaded bushing used as a fitting in a table leg foot assembly. Chapter 94 Note 1 excludes plastic goods similar to parts of general use, so it falls under heading 3926.30 as a plastic fitting for furniture; it is not a handle or knob, so subheading 3926.30.50 applies.",
+   "status": "ok"
+  },
+  {
+   "id": "N346964-1",
+   "run": 0,
+   "inputTokens": 884,
+   "outputTokens": 227,
+   "cacheReadTokens": 0,
+   "code": "8421.21.0000",
+   "confidence": "high",
+   "reason": "The retail set takes its essential character from the carbon block filter unit (GRI 3(b)), so the whole system is classified as filtering or purifying machinery for water under subheading 8421.21. The pipe, fittings and tape are only installation accessories.",
+   "status": "ok"
+  },
+  {
+   "id": "N348142-1",
+   "run": 0,
+   "inputTokens": 690,
+   "outputTokens": 737,
+   "cacheReadTokens": 0,
+   "code": "8505.11.0070",
+   "confidence": "medium",
+   "reason": "An alnico (aluminum-nickel-cobalt) bar magnet is a metal permanent magnet specifically named in 8505.11, which takes precedence over a guitar-parts provision in 9209. The 'other' (non-rare-earth) statistical suffix is chosen because alnico contains no rare-earth elements, though that suffix structure is recalled rather than verified.",
+   "status": "ok"
+  },
+  {
+   "id": "N348513-1",
+   "run": 0,
+   "inputTokens": 719,
+   "outputTokens": 709,
+   "cacheReadTokens": 0,
+   "code": "9401.71.0031",
+   "confidence": "medium",
+   "reason": "This is an upholstered seat (vinyl-covered foam pad) on a metal frame, so it falls under heading 9401 as other seats with metal frames, upholstered. The 'other' rather than household suffix assumes a mechanic's-style workshop seat, which the description implies but does not state.",
+   "status": "ok"
+  },
+  {
+   "id": "N349776-1",
+   "run": 0,
+   "inputTokens": 733,
+   "outputTokens": 547,
+   "cacheReadTokens": 0,
+   "code": "8531.90.9001",
+   "confidence": "medium",
+   "reason": "The magnetic contact sensor gives no audible or visual alarm itself; it only detects door or window opening and transmits a wireless signal to the alarm system. CBP has generally treated such sensors as parts of burglar alarms under 8531.90, though some rulings place standalone detectors in 8531.10.0045.",
+   "status": "ok"
+  },
+  {
+   "id": "N350161-1",
+   "run": 0,
+   "inputTokens": 719,
+   "outputTokens": 417,
+   "cacheReadTokens": 0,
+   "code": "9401.40.0000",
+   "confidence": "medium",
+   "reason": "The article is an upholstered seat that is expressly convertible into a bed, which places it in heading 9401 and subheading 9401.40 (seats, other than garden seats or camping equipment, convertible into beds) rather than under the mattress or bedding provisions of 9404. Confidence is medium because a modular foam-and-coil unit could be argued as mattress-type bedding under 9404 if its seat function were judged secondary.",
+   "status": "ok"
+  },
+  {
+   "id": "N350941-1",
+   "run": 0,
+   "inputTokens": 711,
+   "outputTokens": 445,
+   "cacheReadTokens": 0,
+   "code": "8708.29.5160",
+   "confidence": "medium",
+   "reason": "A front-door armrest assembly is a dedicated part of a motor vehicle body (door trim), not a plastic part of general use, so Section XVII Note 2 does not send it to Chapter 39. It falls under 8708.29 as other parts of bodies, at the 'other' statistical suffix; the medium rating reflects that the vehicle is assumed to be a passenger car of headings 8701–8705.",
+   "status": "ok"
+  },
+  {
+   "id": "N351894-1",
+   "run": 0,
+   "inputTokens": 724,
+   "outputTokens": 395,
+   "cacheReadTokens": 0,
+   "code": "7324.90.0000",
+   "confidence": "high",
+   "reason": "A freestanding toilet tissue holder is bathroom sanitary ware, and it is predominantly low-carbon steel, so it falls in heading 7324. It is not a sink, washbasin or bath, so it goes to the residual 'Other, including parts' subheading 7324.90.0000, consistent with CBP rulings on steel toilet paper holders.",
+   "status": "ok"
+  },
+  {
+   "id": "N352760-1",
+   "run": 0,
+   "inputTokens": 709,
+   "outputTokens": 374,
+   "cacheReadTokens": 0,
+   "code": "8708.29.5060",
+   "confidence": "medium",
+   "reason": "The extender is designed solely to attach to a motor vehicle's sun visor and extend its glare-shielding function, so it is classified as an accessory of a vehicle body under 8708.29 (other). The alternative is classifying it by material as an acrylic plastic article in 3926.90, which is why confidence is medium rather than high.",
+   "status": "ok"
+  },
+  {
+   "id": "N354004-1",
+   "run": 0,
+   "inputTokens": 772,
+   "outputTokens": 498,
+   "cacheReadTokens": 0,
+   "code": "8518.29.8000",
+   "confidence": "high",
+   "reason": "An unhoused driver (voice coil, magnet, cone) is itself a loudspeaker of heading 8518, so under Section XVI Note 2(a) it is not classed as a headphone part. Its 200–4000 Hz range exceeds the 300 Hz–3.4 kHz telecom limit of 8518.29.40, so it falls in other loudspeakers, 8518.29.80.",
+   "status": "ok"
+  },
+  {
+   "id": "N354823-1",
+   "run": 0,
+   "inputTokens": 689,
+   "outputTokens": 439,
+   "cacheReadTokens": 0,
+   "code": "7319.40.1000",
+   "confidence": "high",
+   "reason": "Heading 7319 expressly covers safety pins of iron or steel, and subheading 7319.40 provides for safety pins as a separate line. Their use for attaching race bibs does not change the classification.",
+   "status": "ok"
+  },
+  {
+   "id": "N355774-1",
+   "run": 0,
+   "inputTokens": 711,
+   "outputTokens": 485,
+   "cacheReadTokens": 0,
+   "code": "8470.50.0020",
+   "confidence": "medium",
+   "reason": "The unit is a dedicated point-of-sale terminal that does not perform general-purpose computing. Under Chapter 84 Note 5(E) it therefore falls with cash-register-type machines in 8470.50 rather than with ADP machines in 8471, at the point-of-sale terminal statistical suffix; this rests on the stated dedicated function, since a general-purpose touchscreen POS computer would go to 8471.",
+   "status": "ok"
+  },
+  {
+   "id": "N356437-1",
+   "run": 0,
+   "inputTokens": 737,
+   "outputTokens": 1034,
+   "cacheReadTokens": 0,
+   "code": "8708.29.5160",
+   "confidence": "medium",
+   "reason": "The plastic cover is a dedicated part of a heavy-duty truck, so Section XVII sends it to heading 8708 rather than to Chapter 39. It works as interior body trim: it finishes the dashboard and shields the column, but has no steering function, which points to other body parts in 8708.29 rather than steering parts in 8708.94.",
+   "status": "ok"
+  },
+  {
+   "id": "N357571-1",
+   "run": 0,
+   "inputTokens": 687,
+   "outputTokens": 393,
+   "cacheReadTokens": 0,
+   "code": "7326.90.8688",
+   "confidence": "medium",
+   "reason": "A welded Q235 carbon steel rack used to load and transport aluminum profiles is a handling and shipping article rather than furniture, a structure or a machine, so it falls in the residual heading for other articles of iron or steel, 7326.90.8688. Heading 9403 would apply only if the rack were warehouse storage furniture, which the stated transport use does not support.",
+   "status": "ok"
+  },
+  {
+   "id": "N358437-1",
+   "run": 0,
+   "inputTokens": 747,
+   "outputTokens": 802,
+   "cacheReadTokens": 0,
+   "code": "8479.89.9599",
+   "confidence": "low",
+   "reason": "The damper is a mechanical device with its own function: tuned arms with cylindrical weights and an elastomeric element absorb aeolian vibration on overhead conductors, which points to heading 8479 'other' machines and mechanical appliances. A composite-goods classification as other articles of steel (7326.90.8688), resting on the steel weights, is also plausible.",
+   "status": "ok"
+  },
+  {
+   "id": "N359784-1",
+   "run": 0,
+   "inputTokens": 719,
+   "outputTokens": 922,
+   "cacheReadTokens": 0,
+   "code": "9403.20.0090",
+   "confidence": "medium",
+   "reason": "A free-standing aluminum rack on casters, used to store and display bakers' goods, is designed to stand on the floor. That makes it metal furniture of heading 9403 (Note 2, Ch. 94) rather than an article of aluminum under 7616; being unassembled does not change this (GRI 2(a)). It falls in the residual non-household 'other' line, though the exact statistical suffix depends on the current breakout of 9403.20.",
+   "status": "ok"
+  },
+  {
+   "id": "N360151-1",
+   "run": 0,
+   "inputTokens": 707,
+   "outputTokens": 985,
+   "cacheReadTokens": 0,
+   "code": "8703.80.0000",
+   "confidence": "medium",
+   "reason": "A two-seat, fully enclosed, car-like three-wheeler designed to carry persons falls in heading 8703 rather than 8711, and propulsion by an electric motor alone places it in 8703.80. The heading call rests on the enclosed cabin and car-like build, and the statistical suffix is from memory and should be checked against the current HTSUS.",
+   "status": "ok"
+  },
+  {
+   "id": "N360779-1",
+   "run": 0,
+   "inputTokens": 749,
+   "outputTokens": 828,
+   "cacheReadTokens": 0,
+   "code": "8431.49.9095",
+   "confidence": "medium",
+   "reason": "An excavator quick coupler system is a part used solely or principally with excavators of heading 8429, so it falls under heading 8431 via Section XVI Note 2(b). It is not a bucket, grab or blade, so it goes to 8431.49; the statistical suffix 'other' is inferred from ruling practice for excavator couplers.",
+   "status": "ok"
+  },
+  {
+   "id": "N361582-1",
+   "run": 0,
+   "inputTokens": 723,
+   "outputTokens": 1116,
+   "cacheReadTokens": 0,
+   "code": "9403.20.0050",
+   "confidence": "medium",
+   "reason": "The floor-standing steel-frame locker with shelving gives the kit its essential character under GRI 3(b), so it falls in heading 9403.20 as other metal furniture, not as an ozone generator. The household statistical suffix is inferred from the product's home-use nature, and the suffix numbering should be checked against the current schedule.",
+   "status": "ok"
+  }
+ ]
+}
