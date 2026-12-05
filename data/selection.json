@@ -1,0 +1,35 @@
+{
+ "source": "https://huggingface.co/datasets/fklc/cbp-rulings-past-2012",
+ "fetched": "2026-12-05",
+ "since": "2025-01-01",
+ "perChapter": 50,
+ "chapters": {
+  "39": "Plastics and articles thereof",
+  "73": "Articles of iron or steel",
+  "84": "Machinery and mechanical appliances",
+  "85": "Electrical machinery and equipment",
+  "87": "Vehicles and parts",
+  "94": "Furniture, lighting and prefabricated buildings"
+ },
+ "datasetRows": 73843,
+ "nyRowsSince": 12282,
+ "latestRulingInDataset": "2026-07-22",
+ "eligiblePerChapter": {
+  "39": 240,
+  "73": 144,
+  "84": 387,
+  "85": 334,
+  "87": 157,
+  "94": 184
+ },
+ "selected": 300,
+ "firstDate": "2025-01-02",
+ "lastDate": "2026-07-16",
+ "dropped": {
+  "other chapter": 3556,
+  "not a 10-digit code": 6444,
+  "second product of a ruling already used": 761,
+  "leak: contains a tariff-style number": 46,
+  "description under 60 characters": 29
+ }
+}
