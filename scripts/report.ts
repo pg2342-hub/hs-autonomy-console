@@ -100,6 +100,7 @@ function lanesFor(r: Replay) {
       steps: ss.map((s) => ({ id: s.id, date: s.date, route: s.route, match: s.match, level: s.level, event: s.event, escaped: s.escaped })),
       finalState: st,
       lastWindow: ss.slice(-shipped.window).filter((s) => s.match).length,
+      bestWindow: Math.max(...ss.map((_, i) => ss.slice(i, i + shipped.window)).filter((w) => w.length === shipped.window).map((w) => w.filter((s) => s.match).length)),
       firstPromoted: ss.find((s) => s.event === "promoted")?.date ?? null,
       demotions: ss.filter((s) => s.event === "demoted").map((s) => s.date),
       agreement8: ss.filter((s) => s.level >= 8).length,

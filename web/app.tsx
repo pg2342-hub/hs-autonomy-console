@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 
 type Route = "shadow" | "guardrail" | "audited" | "autonomous";
 interface LaneStep { id: string; date: string; route: Route; match: boolean; level: number; event: "promoted" | "demoted" | null; escaped: boolean }
-interface Lane { chapter: string; name: string; steps: LaneStep[]; finalState: string; lastWindow: number; firstPromoted: string | null; demotions: string[]; agreement8: number; checked: number; escaped: number; n: number }
+interface Lane { chapter: string; name: string; steps: LaneStep[]; finalState: string; lastWindow: number; bestWindow: number; firstPromoted: string | null; demotions: string[]; agreement8: number; checked: number; escaped: number; n: number }
 interface Policy { name: string; decisions: number; checkedByPerson: number; autonomous: number; escaped: number; promotions: number; demotions: number; checkedPct: number; lanes: Lane[] }
 interface Detail extends LaneStep { chapter: string; expert: string; code: string | null; confidence: string | null; product: string; description: string; origin: string | null; ruling: string; url: string; reason: string; disagree: boolean; runs: { run: number; code: string | null; confidence: string | null }[] }
 interface Data {
@@ -77,8 +77,9 @@ function Lanes({ lanes, sel, onSel }: { lanes: Lane[]; sel: string; onSel: (c: s
 }
 
 function App() {
-  const [pi, setPi] = useState(data.comparison.length - 1);
-  const [sel, setSel] = useState("84");
+  const [pi, setPi] = useState(data.comparison.length - 2);
+  const shippedIdx = data.comparison.length - 1;
+  const [sel, setSel] = useState("94");
   const [filter, setFilterRaw] = useState<"all" | "miss" | "escaped" | "guard">("all");
   const [shown, setShown] = useState(25);
   const setFilter = (f: "all" | "miss" | "escaped" | "guard") => { setFilterRaw(f); setShown(25); };
@@ -86,20 +87,24 @@ function App() {
   const lane = p.lanes.find((l) => l.chapter === sel)!;
   const main = data.comparison[data.comparison.length - 1];
   const a1 = data.agreementByRun[0];
+  const detail = useMemo(() => {
+    const byId = new Map(p.lanes.flatMap((l) => l.steps.map((st) => [st.id, st] as const)));
+    return data.detail.map((x) => { const st = byId.get(x.id); return st ? { ...x, route: st.route, escaped: st.escaped } : x; });
+  }, [pi]);
   const rows = useMemo(() => {
-    let d = data.detail;
+    let d = detail;
     if (filter === "miss") d = d.filter((x) => !x.match);
     if (filter === "escaped") d = d.filter((x) => x.escaped);
     if (filter === "guard") d = d.filter((x) => x.route === "guardrail");
     return d;
-  }, [filter]);
-  const counts = { all: data.detail.length, miss: data.detail.filter((x) => !x.match).length, escaped: data.detail.filter((x) => x.escaped).length, guard: data.detail.filter((x) => x.route === "guardrail").length };
+  }, [filter, detail]);
+  const counts = { all: detail.length, miss: detail.filter((x) => !x.match).length, escaped: detail.filter((x) => x.escaped).length, guard: detail.filter((x) => x.route === "guardrail").length };
 
   return (
     <>
       <div className="head">
         <h1>HS classification autonomy console</h1>
-        <p className="lead">A customs classification operator runs in shadow on {data.selection.selected} real CBP rulings, product category by product category. A category goes autonomous only after it keeps landing on the same duty line as CBP, and audits hand it back when it starts missing.</p>
+        <p className="lead">A customs classification operator runs in shadow on {data.selection.selected} real CBP rulings, product category by product category. A category goes autonomous only after it keeps landing on the same duty line as CBP, and audits hand it back when it starts missing. On this public data no category clears the shipped bar, and the looser bars show what that bar prevents.</p>
       </div>
 
       <section className="verdict" aria-labelledby="v-h">
@@ -110,6 +115,9 @@ function App() {
               <button key={c.name} type="button" role="radio" aria-checked={i === pi} onClick={() => setPi(i)}>{c.name}</button>
             ))}
           </div>
+          <p className="pnote">{pi === shippedIdx
+            ? `The shipped bar. No category reached ${data.policy.promoteAt} of ${data.policy.window} in any window (best was ${Math.max(...p.lanes.map((l) => l.bestWindow))}), so every decision stays with a person until the operator improves.`
+            : pi === 0 ? "No autonomy at all: the baseline a customer starts from." : `A looser bar, shown for comparison. The shipped console uses ${data.policy.promoteAt} of the last ${data.policy.window}.`}</p>
           <Summary p={p} />
           <div className="board">
             {p.lanes.map((l) => (
@@ -118,7 +126,7 @@ function App() {
                 <b>{SHORT[l.chapter]}</b>
                 <span className={"badge " + (l.finalState === "autonomous" ? "go" : "shadow")}>{l.finalState === "autonomous" ? "AUTONOMOUS" : "SHADOW"}</span>
                 <span className="tm">{l.checked} of {l.n} checked, {l.escaped} unchecked {l.escaped === 1 ? "miss" : "misses"}</span>
-                {pi === data.comparison.length - 1 && <span className="tm">Last {data.policy.window} checks: {l.lastWindow} matched, bar is {data.policy.promoteAt}</span>}
+                {pi === shippedIdx && <span className="tm">Best {data.policy.window} in a row: {l.bestWindow} matched, bar is {data.policy.promoteAt}</span>}
               </button>
             ))}
           </div>
@@ -143,8 +151,9 @@ function App() {
       <div className="layout">
         <div className="content">
           <h2 id="lanes">Every decision over time</h2>
+          <p className="ch">Showing: {p.name}</p>
           <p className="point">Each tick is one product, placed on its ruling date. Short ticks were checked by a person; tall ticks went out without one. Triangles mark a category going autonomous (up) or being handed back (down). Select a lane to open it above.</p>
-          <div className="lanewrap"><Lanes lanes={main.lanes} sel={sel} onSel={setSel} /></div>
+          <div className="lanewrap"><Lanes lanes={p.lanes} sel={sel} onSel={setSel} /></div>
           <div className="legend inline">
             <span><i className="lg chk" />Checked, match</span><span><i className="lg chkmiss" />Checked, miss</span><span><i className="lg auto" />Unchecked, match</span><span><i className="lg esc" />Unchecked, miss</span><span><i className="lg aud" />Audited</span>
           </div>
@@ -192,7 +201,7 @@ function App() {
           {data.consistency && <p className="note">Across {data.runs.length} runs of the same {data.consistency.cases} products, the operator landed on the same duty line every time for {data.consistency.sameLine8}. The rest are the ones the disagreement guardrail sends to a person.</p>}
 
           <h2 id="slices">Where the misses are</h2>
-          <p className="point">The operator's own signals sort its work. Products it called high confidence, and that landed on the same line in all {data.runs.length} runs, match CBP far more often than the rest. That slice is where autonomy would start; the rest is where a person's time pays off.</p>
+          <p className="point">The operator's own signals sort its work. Products it called high confidence, and that landed on the same line in all {data.runs.length} runs, match CBP far more often than the rest. At 89% that slice is still below the shipped bar, so it is the one to test first on a team's own data, and the rest is where a person's time pays off.</p>
           <div className="scroll">
             <table className="t">
               <thead><tr><th>Slice</th><th className="r">Products</th><th className="r">Duty line matches</th><th className="r">Rate</th></tr></thead>
@@ -221,6 +230,7 @@ function App() {
           )}
 
           <h2 id="decisions">Every decision</h2>
+          <p className="ch">Routes under: {p.name}</p>
           <div className="seg" role="radiogroup" aria-label="Filter decisions">
             {([["all", "All"], ["miss", "Misses"], ["escaped", "Unchecked misses"], ["guard", "Guardrail"]] as const).map(([k, label]) => (
               <button key={k} type="button" role="radio" aria-checked={filter === k} onClick={() => setFilter(k)}>{label}&nbsp; <span>{counts[k]}</span></button>
