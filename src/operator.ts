@@ -1,5 +1,6 @@
 /** The classification operator: one Claude call per product, structured output, nothing in the prompt but the product. */
 import type Anthropic from "@anthropic-ai/sdk";
+import type { Precedent } from "./precedents.ts";
 import { CODE_RE, type Case, type Decision } from "./types.ts";
 
 export const MODEL = "claude-opus-5-5";
@@ -32,19 +33,27 @@ export const OUTPUT_SCHEMA = {
   additionalProperties: false,
 };
 
-export function userMessage(c: Case): string {
-  const lines = [`Product: ${c.product}`, `Description: ${c.description}`];
+export type Mode = "cold" | "precedents";
+
+export function userMessage(c: Case, precedents?: Precedent[]): string {
+  const lines: string[] = [];
+  if (precedents?.length) {
+    lines.push("Earlier CBP rulings on similar products, from your team's precedent file. Use one only where its deciding facts match; the product below may differ on exactly the fact that decides the code.");
+    precedents.forEach((p, i) => lines.push(`${i + 1}. ${p.ruling} (${p.date}) ${p.product}: ${p.description} -> ${p.code}`));
+    lines.push("");
+  }
+  lines.push(`Product: ${c.product}`, `Description: ${c.description}`);
   if (c.origin) lines.push(`Country of origin: ${c.origin}`);
   return lines.join("\n");
 }
 
-export function requestParams(c: Case): Anthropic.MessageCreateParamsNonStreaming {
+export function requestParams(c: Case, precedents?: Precedent[]): Anthropic.MessageCreateParamsNonStreaming {
   return {
     model: MODEL,
     max_tokens: 16000,
     system: SYSTEM,
     output_config: { effort: EFFORT, format: { type: "json_schema", schema: OUTPUT_SCHEMA } },
-    messages: [{ role: "user", content: userMessage(c) }],
+    messages: [{ role: "user", content: userMessage(c, precedents) }],
   };
 }
 

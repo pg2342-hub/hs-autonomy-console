@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { leakReason } from "../src/leak.ts";
 import { SYSTEM, userMessage } from "../src/operator.ts";
 import type { Case } from "../src/types.ts";
+import type { Precedent } from "../src/precedents.ts";
+import { existsSync } from "node:fs";
 
 const cases: Case[] = JSON.parse(readFileSync("data/cases.json", "utf8"));
 
@@ -28,4 +30,17 @@ describe("leak rules catch the obvious cases", () => {
   it("flags a tariff number", () => expect(leakReason("steel bracket, 7326.90.8688", "7326.90.8688")).not.toBeNull());
   it("flags classification words", () => expect(leakReason("classified as a part of a seat", "9401.99.9081")).not.toBeNull());
   it("passes a plain description", () => expect(leakReason("A steel bracket used to mount a shelf.", "7326.90.8688")).toBeNull());
+});
+
+const precedents: Record<string, Precedent[]> = existsSync("data/precedents.json") ? JSON.parse(readFileSync("data/precedents.json", "utf8")) : {};
+describe.skipIf(!Object.keys(precedents).length)("precedent file", () => {
+  it.each(cases.map((c) => [c.id, c] as const))("%s: only earlier rulings, never its own", (_id, c) => {
+    const ps = precedents[c.id] ?? [];
+    expect(ps.length).toBeGreaterThan(0);
+    for (const p of ps) {
+      expect(p.ruling).not.toBe(c.ruling);
+      expect(p.date < c.date).toBe(true);
+    }
+    expect(userMessage(c, ps)).not.toContain(c.ruling);
+  });
 });

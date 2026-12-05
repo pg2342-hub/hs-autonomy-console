@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { asyncBufferFromUrl, parquetReadObjects } from "hyparquet";
 import { compressors } from "hyparquet-compressors";
 import { leakReason } from "../src/leak.ts";
+import { Bm25, type Precedent } from "../src/precedents.ts";
 import { CODE_RE, type Case } from "../src/types.ts";
 
 export const CHAPTERS: Record<string, string> = {
@@ -73,6 +74,18 @@ for (const [ch, list] of Object.entries(byChapter)) {
 }
 cases.sort((a, b) => (a.date + a.id).localeCompare(b.date + b.id));
 writeFileSync("data/cases.json", JSON.stringify(cases, null, 1) + "\n");
+
+// Precedent file: 8 earlier rulings per product (any collection, any chapter, dated before the product's ruling)
+const corpus: Precedent[] = rows
+  .filter((r) => CODE_RE.test(String(r.hs_code ?? "")) && String(r.product_description ?? "").length >= 30)
+  .map((r) => ({ ruling: String(r.ruling_number), date: String(r.ruling_date).slice(0, 10), product: String(r.product_name ?? ""), description: String(r.product_description ?? ""), code: String(r.hs_code) }));
+const index = new Bm25(corpus);
+const precedents: Record<string, Precedent[]> = {};
+for (const c of cases) {
+  precedents[c.id] = index.search(`${c.product} ${c.description}`, 8, (p) => p.date < c.date && p.ruling !== c.ruling);
+}
+writeFileSync("data/precedents.json", JSON.stringify(precedents) + "\n");
+console.log(`precedents: ${Object.keys(precedents).length} products, corpus ${corpus.length}`);
 const summary = {
   source: "https://huggingface.co/datasets/fklc/cbp-rulings-past-2012",
   fetched: new Date().toISOString().slice(0, 10),

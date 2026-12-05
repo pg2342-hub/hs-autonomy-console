@@ -13,7 +13,9 @@
     "output": 12922,
     "cacheRead": 0
    },
-   "usd": 0.16
+   "usd": 0.16,
+   "mode": "cold",
+   "tag": "pilot"
   }
  ],
  "totalUsd": 0.16
