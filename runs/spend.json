@@ -50,7 +50,26 @@
     "cacheRead": 0
    },
    "usd": 2.6
+  },
+  {
+   "batch": "msgbatch_017f8Ecezz8LFc1gCLktdm9g",
+   "mode": "precedents",
+   "tag": null,
+   "date": "2026-12-05",
+   "runs": [
+    1,
+    2,
+    3
+   ],
+   "cases": 300,
+   "requests": 900,
+   "tokens": {
+    "input": 1498272,
+    "output": 523388,
+    "cacheRead": 0
+   },
+   "usd": 8.23
   }
  ],
- "totalUsd": 2.93
+ "totalUsd": 11.16
 }
