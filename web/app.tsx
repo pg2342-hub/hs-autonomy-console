@@ -13,6 +13,7 @@ interface Data {
   policy: { window: number; promoteAt: number; auditEvery: number; demoteWindow: number; demoteMisses: number };
   agreementByRun: { run: number; rows: { chapter: string; name: string; n: number; at4: number; at6: number; at8: number; at10: number }[]; all: { n: number; at4: number; at6: number; at8: number; at10: number } }[];
   consistency: { cases: number; sameLine8: number } | null;
+  baseline: { agreement: { all: { n: number; at4: number; at6: number; at8: number; at10: number } }; totals: { checkedByPerson: number; autonomous: number; escaped: number; promotions: number; demotions: number; decisions: number }; autonomousAtEnd: string[] } | null;
   comparison: Policy[];
   series: { month: string; decisions: number; autonomous: number; audited: number; guardrail: number; shadow: number; escaped: number }[];
   briefing: { title: string; lines: string[] };
@@ -185,6 +186,22 @@ function App() {
           </div>
           {data.consistency && <p className="note">Across {data.runs.length} runs of the same {data.consistency.cases} products, the operator landed on the same duty line every time for {data.consistency.sameLine8}. The rest are the ones the disagreement guardrail sends to a person.</p>}
 
+          {data.baseline && (
+            <>
+              <h2 id="precedents">What the precedent file adds</h2>
+              <p className="point">Each product is sent with eight earlier CBP rulings on similar products, found by text search and dated before its own ruling, the way a broker checks past rulings first. The same products run once without them.</p>
+              <div className="scroll">
+                <table className="t">
+                  <thead><tr><th>Same {data.baseline.totals.decisions} products</th><th className="r">Duty line matches</th><th className="r">Checked by a person</th><th className="r">Unchecked misses</th><th className="r">Autonomous at the end</th></tr></thead>
+                  <tbody>
+                    <tr><td>Without precedents</td><td className="r n">{data.baseline.agreement.all.at8}</td><td className="r n">{data.baseline.totals.checkedByPerson}</td><td className="r n">{data.baseline.totals.escaped}</td><td className="r n">{data.baseline.autonomousAtEnd.length} of 6</td></tr>
+                    <tr><td>With precedents (run 1, no repeat-run guardrail)</td><td className="r n">{a1.all.at8}</td><td className="r n">{data.comparison[2].checkedByPerson}</td><td className="r n">{data.comparison[2].escaped}</td><td className="r n">{data.comparison[2].lanes.filter((l) => l.finalState === "autonomous").length} of 6</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+
           <h2 id="decisions">Every decision</h2>
           <div className="seg" role="radiogroup" aria-label="Filter decisions">
             {([["all", "All"], ["miss", "Misses"], ["escaped", "Unchecked misses"], ["guard", "Guardrail"]] as const).map(([k, label]) => (
@@ -211,7 +228,7 @@ function App() {
 
         <aside className="side" aria-label="About this build">
           <nav aria-label="On this page">
-            <a href="#lanes">Every decision over time</a><a href="#briefing">Monthly note</a><a href="#rule">The rule</a><a href="#agreement">Agreement by chapter</a><a href="#decisions">Every decision</a>
+            <a href="#lanes">Every decision over time</a><a href="#briefing">Monthly note</a><a href="#rule">The rule</a><a href="#agreement">Agreement by chapter</a>{data.baseline && <a href="#precedents">Precedent file</a>}<a href="#decisions">Every decision</a>
           </nav>
           <div>
             <h3>Data</h3>

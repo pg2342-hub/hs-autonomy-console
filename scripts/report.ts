@@ -13,14 +13,11 @@ const selection = JSON.parse(readFileSync("data/selection.json", "utf8"));
 const cases: Case[] = JSON.parse(readFileSync("data/cases.json", "utf8"));
 const byId = new Map(cases.map((c) => [c.id, c]));
 
+const load = (f: string) => new Map((JSON.parse(readFileSync(f, "utf8")).decisions as Decision[]).map((d) => [d.id, d]));
 const runs = new Map<number, Map<string, Decision>>();
-for (const n of [1, 2, 3]) {
-  const f = `runs/run-${n}.json`;
-  if (!existsSync(f)) continue;
-  const j = JSON.parse(readFileSync(f, "utf8"));
-  runs.set(n, new Map((j.decisions as Decision[]).map((d) => [d.id, d])));
-}
-if (!runs.has(1)) throw new Error("runs/run-1.json is missing; record it first");
+for (const n of [1, 2, 3]) if (existsSync(`runs/precedents-${n}.json`)) runs.set(n, load(`runs/precedents-${n}.json`));
+if (!runs.has(1)) throw new Error("runs/precedents-1.json is missing; record it first");
+const cold = existsSync("runs/cold-1.json") ? new Map([[1, load("runs/cold-1.json")]]) : null;
 const spend = existsSync("runs/spend.json") ? JSON.parse(readFileSync("runs/spend.json", "utf8")) : null;
 
 const pct = (a: number, b: number) => (b ? Math.round((1000 * a) / b) / 10 : 0);
@@ -37,6 +34,12 @@ function agreementTable(run: Map<string, Decision>) {
   return { rows, all: { n: cases.length, ...Object.fromEntries(levels.map((l) => [`at${l}`, lvAll.filter((x) => x >= l).length])) } };
 }
 const agreementByRun = [...runs.entries()].map(([n, r]) => ({ run: n, ...agreementTable(r) }));
+const baseline = cold
+  ? (() => {
+      const r = replay(cases, cold, { ...LADDER, name: "Ladder, no precedent file", guardDisagreement: false });
+      return { agreement: agreementTable(cold.get(1)!), totals: r.totals, autonomousAtEnd: (() => { const st = new Map<string, string>(); for (const s of r.steps) if (s.event) st.set(s.chapter, s.event === "promoted" ? "autonomous" : "shadow"); return [...st.entries()].filter(([, v]) => v === "autonomous").map(([k]) => k); })() };
+    })()
+  : null;
 
 // 2. Policies compared on the same decisions
 const policies: Policy[] = [
@@ -126,6 +129,7 @@ const data = {
   spend,
   policy: LADDER,
   agreementByRun,
+  baseline,
   consistency: runs.size >= 2
     ? { cases: cases.length, sameLine8: cases.filter((c) => { const codes = [...runs.values()].map((m) => (m.get(c.id)?.code ?? "x").replace(/\D/g, "").slice(0, 8)); return codes.every((x) => x === codes[0]); }).length }
     : null,
@@ -135,4 +139,4 @@ const data = {
   detail,
 };
 writeFileSync("docs/data.json", JSON.stringify(data) + "\n");
-console.log(JSON.stringify({ agreement: agreementByRun.map((a) => ({ run: a.run, ...a.all })), comparison: data.comparison.map(({ lanes: _l, ...c }) => c), lanes: lanes.map((l) => [l.chapter, l.finalState, l.firstPromoted, l.demotions.length, `${l.agreement8}/${l.n}`]), consistency: data.consistency, briefing }, null, 1));
+console.log(JSON.stringify({ baseline: baseline && { all: baseline.agreement.all, totals: baseline.totals, autonomousAtEnd: baseline.autonomousAtEnd }, agreement: agreementByRun.map((a) => ({ run: a.run, ...a.all })), comparison: data.comparison.map(({ lanes: _l, ...c }) => c), lanes: lanes.map((l) => [l.chapter, l.finalState, l.firstPromoted, l.demotions.length, `${l.agreement8}/${l.n}`]), consistency: data.consistency, briefing }, null, 1));

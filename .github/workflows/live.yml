@@ -14,8 +14,14 @@ on:
       tag:
         description: "subfolder for pilot runs (blank = runs/)"
         default: ""
+      batch:
+        description: "collect an existing batch instead of creating one"
+        default: ""
 permissions:
   contents: write
+concurrency:
+  group: live
+  cancel-in-progress: false
 jobs:
   record:
     runs-on: ubuntu-latest
@@ -30,6 +36,7 @@ jobs:
           ARGS="--mode ${{ inputs.mode }} --runs ${{ inputs.runs }}"
           if [ "${{ inputs.limit }}" != "0" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
           if [ -n "${{ inputs.tag }}" ]; then ARGS="$ARGS --tag ${{ inputs.tag }}"; fi
+          if [ -n "${{ inputs.batch }}" ]; then ARGS="$ARGS --batch ${{ inputs.batch }}"; fi
           npx tsx scripts/record.ts $ARGS
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
