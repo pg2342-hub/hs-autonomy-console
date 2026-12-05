@@ -3,7 +3,7 @@
  * rulings.cbp.gov) and writes the replay set: New York rulings since 2025-01-01 in six chapters
  * that industrial importers deal with, spread evenly over time, one product per ruling.
  */
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { asyncBufferFromUrl, parquetReadObjects } from "hyparquet";
 import { compressors } from "hyparquet-compressors";
 import { leakReason } from "../src/leak.ts";
@@ -63,6 +63,7 @@ for (const r of sorted) {
   });
 }
 
+mkdirSync("data", { recursive: true });
 const cases: Case[] = [];
 const pool: Record<string, number> = {};
 for (const [ch, list] of Object.entries(byChapter)) {
