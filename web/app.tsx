@@ -103,7 +103,7 @@ function App() {
   return (
     <>
       <div className="head">
-        <h1>HS classification autonomy console</h1>
+        <h1>Tariff classification autonomy console</h1>
         <p className="lead">A customs classification operator runs in shadow on {data.selection.selected} real CBP rulings, product category by product category. A category goes autonomous only after it keeps landing on the same duty line as CBP, and audits hand it back when it starts missing. On this public data no category clears the shipped bar, and the looser bars show what that bar prevents.</p>
       </div>
 

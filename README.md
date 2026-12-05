@@ -1,4 +1,4 @@
-# HS classification autonomy console
+# Tariff classification autonomy console
 
 Demo page: https://pranavgudise.dev/hs-autonomy-console/
 
