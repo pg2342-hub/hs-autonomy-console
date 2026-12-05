@@ -16,7 +16,24 @@
    "usd": 0.16,
    "mode": "cold",
    "tag": "pilot"
+  },
+  {
+   "batch": "msgbatch_015maR9Pr5rUSXDYLiSNXcCx",
+   "mode": "precedents",
+   "tag": "pilot",
+   "date": "2026-12-05",
+   "runs": [
+    0
+   ],
+   "cases": 20,
+   "requests": 20,
+   "tokens": {
+    "input": 33743,
+    "output": 10454,
+    "cacheRead": 0
+   },
+   "usd": 0.17
   }
  ],
- "totalUsd": 0.16
+ "totalUsd": 0.33
 }

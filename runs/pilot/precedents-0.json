@@ -1,0 +1,229 @@
+{
+ "model": "claude-opus-5-5",
+ "mode": "precedents",
+ "batch": "msgbatch_015maR9Pr5rUSXDYLiSNXcCx",
+ "recorded": "2026-12-05T01:15:35.570Z",
+ "cases": 20,
+ "decisions": [
+  {
+   "id": "N344607-1",
+   "run": 0,
+   "inputTokens": 1661,
+   "outputTokens": 439,
+   "cacheReadTokens": 0,
+   "code": "9403.20.0048",
+   "confidence": "medium",
+   "reason": "A folding cot with a steel tube frame is metal furniture of heading 9403. The built-in foam pad and adjustable backrest do not change its character as a cot, so it is not bedding of 9404, and N343626 supports the 9403.20.0048 statistical suffix.",
+   "status": "ok"
+  },
+  {
+   "id": "N345770-1",
+   "run": 0,
+   "inputTokens": 1706,
+   "outputTokens": 350,
+   "cacheReadTokens": 0,
+   "code": "3926.30.5000",
+   "confidence": "high",
+   "reason": "A nylon bushing for a table leg foot assembly is a plastic fitting for furniture. Chapter 94 Note 1(d) excludes such plastic fittings from 9403, so it falls under 3926.30, other than handles and knobs, consistent with N345668.",
+   "status": "ok"
+  },
+  {
+   "id": "N346964-1",
+   "run": 0,
+   "inputTokens": 1970,
+   "outputTokens": 126,
+   "cacheReadTokens": 0,
+   "code": "8421.21.0000",
+   "confidence": "high",
+   "reason": "This is a retail set whose essential character comes from the carbon block filter unit, which filters water to reduce chlorine, contaminants and odor. It therefore falls under 8421.21 as filtering or purifying machinery and apparatus for water, matching N345850 (WD-10UA) on every deciding fact.",
+   "status": "ok"
+  },
+  {
+   "id": "N348142-1",
+   "run": 0,
+   "inputTokens": 1654,
+   "outputTokens": 528,
+   "cacheReadTokens": 0,
+   "code": "8505.11.0070",
+   "confidence": "high",
+   "reason": "An alnico bar magnet is a permanent magnet of metal under heading 8505. Heading 8505 names permanent magnets specifically, so that provision is preferred over a parts provision for guitar pickups. Alnico is not a rare-earth metal, so it falls in the \"other\" statistical suffix.",
+   "status": "ok"
+  },
+  {
+   "id": "N348513-1",
+   "run": 0,
+   "inputTokens": 1681,
+   "outputTokens": 687,
+   "cacheReadTokens": 0,
+   "code": "9401.71.0011",
+   "confidence": "medium",
+   "reason": "The casters swivel but the seat itself does not swivel or adjust in height, so heading 9401.3x does not apply. It is an upholstered seat (wood and foam encased in vinyl) on a metal frame, so it falls in 9401.71; the statistical suffix follows the precedent rulings for comparable non-household upholstered metal-frame seats.",
+   "status": "ok"
+  },
+  {
+   "id": "N349776-1",
+   "run": 0,
+   "inputTokens": 1667,
+   "outputTokens": 781,
+   "cacheReadTokens": 0,
+   "code": "8543.70.4500",
+   "confidence": "medium",
+   "reason": "The sensor does not sound an alarm itself. It is a magnet and reed-type sensor that turns the opening of a door or window into an electrical signal and sends it wirelessly to a separate alarm system. That matches the deciding facts of N296295 and N305157, which classified such sensors as transducers under 8543.70.4500 rather than as alarm apparatus or alarm parts under 8531.",
+   "status": "ok"
+  },
+  {
+   "id": "N350161-1",
+   "run": 0,
+   "inputTokens": 1761,
+   "outputTokens": 498,
+   "cacheReadTokens": 0,
+   "code": "9401.49.0000",
+   "confidence": "medium",
+   "reason": "The deciding fact is that it is a seat convertible into a bed, which places it in 9401.4 rather than the upholstered-seat or other-seat provisions used in the precedents. Since no wood frame is described (only pocket coil springs and foam in a textile cover), it falls under 'other' convertible seats.",
+   "status": "ok"
+  },
+  {
+   "id": "N350941-1",
+   "run": 0,
+   "inputTokens": 1635,
+   "outputTokens": 132,
+   "cacheReadTokens": 0,
+   "code": "3926.30.5000",
+   "confidence": "high",
+   "reason": "A plastic armrest built into the door trim is a plastic fitting for a motor vehicle body, so it falls under 3926.30.5000, consistent with the door-trim plastic rulings N350596 and N350660. It is not a seat part under 9401, because it attaches to the door trim and not to a seat, unlike N350961.",
+   "status": "ok"
+  },
+  {
+   "id": "N351894-1",
+   "run": 0,
+   "inputTokens": 1631,
+   "outputTokens": 502,
+   "cacheReadTokens": 0,
+   "code": "7323.99.9080",
+   "confidence": "medium",
+   "reason": "A freestanding holder that rests on a base and is not mounted to a wall or tank is not a mounted fixture of 8302.50; it is classed as a household article of steel (zinc is the minor component) under 7323.99.9080. Confidence is medium because heading 8302 remains arguable.",
+   "status": "ok"
+  },
+  {
+   "id": "N352760-1",
+   "run": 0,
+   "inputTokens": 1660,
+   "outputTokens": 124,
+   "cacheReadTokens": 0,
+   "code": "8708.29.5060",
+   "confidence": "high",
+   "reason": "An acrylic sun visor extender that straps onto the existing vehicle visor is a part of a motor vehicle body, the same deciding facts as the precedent clip-on visors (N253600, N249778, N319978). It therefore falls under other parts and accessories of bodies in 8708.29.5060.",
+   "status": "ok"
+  },
+  {
+   "id": "N354004-1",
+   "run": 0,
+   "inputTokens": 1657,
+   "outputTokens": 542,
+   "cacheReadTokens": 0,
+   "code": "8518.29.8000",
+   "confidence": "medium",
+   "reason": "A complete driver with voice coil, magnet, diaphragm and suspension but no enclosure is a loudspeaker without housing in its own right under 8518.29, not a headset part under 8518.90. It does not fit 8518.29.40 because its 200 Hz–4 kHz range is wider than 300 Hz–3.4 kHz and it is not for telecommunication use.",
+   "status": "ok"
+  },
+  {
+   "id": "N354823-1",
+   "run": 0,
+   "inputTokens": 1543,
+   "outputTokens": 514,
+   "cacheReadTokens": 0,
+   "code": "7319.40.1000",
+   "confidence": "high",
+   "reason": "Heading 7319 names safety pins of iron or steel, and subheading 7319.40.10 provides specifically for safety pins. Their use for attaching race bibs does not change the classification, and none of the precedent rulings cover loose steel safety pins.",
+   "status": "ok"
+  },
+  {
+   "id": "N355774-1",
+   "run": 0,
+   "inputTokens": 1753,
+   "outputTokens": 307,
+   "cacheReadTokens": 0,
+   "code": "8470.50.0020",
+   "confidence": "high",
+   "reason": "The unit is a dedicated point-of-sale terminal used to record ticket and concession sales, not a general-purpose computer. It is therefore a cash register incorporating a calculating device under heading 8470 and a POS terminal at the statistical level, consistent with N319385 and N339581.",
+   "status": "ok"
+  },
+  {
+   "id": "N356437-1",
+   "run": 0,
+   "inputTokens": 1629,
+   "outputTokens": 645,
+   "cacheReadTokens": 0,
+   "code": "8708.29.5160",
+   "confidence": "medium",
+   "reason": "The cover is a dedicated plastic part for heavy-duty trucks, so Section XVII note 2 does not push it to Chapter 39 as a part of general use. It does not take part in steering; it serves as interior cab trim finishing the underside of the dashboard and shielding the column, so it falls under other body parts (8708.29) rather than steering parts (8708.94).",
+   "status": "ok"
+  },
+  {
+   "id": "N357571-1",
+   "run": 0,
+   "inputTokens": 1507,
+   "outputTokens": 293,
+   "cacheReadTokens": 0,
+   "code": "7326.90.8688",
+   "confidence": "medium",
+   "reason": "This is an industrial steel rack used to load and transport aluminum profiles. It is not furniture under 9403, not a structure under 7308, and not a vehicle part, so it falls to the residual provision for other articles of iron or steel.",
+   "status": "ok"
+  },
+  {
+   "id": "N358437-1",
+   "run": 0,
+   "inputTokens": 1631,
+   "outputTokens": 553,
+   "cacheReadTokens": 0,
+   "code": "7326.90.8688",
+   "confidence": "low",
+   "reason": "This is a Stockbridge-type damper fitted to overhead power-line conductors, not a motor-vehicle part (so none of the 8708 precedents apply) and not an electrical part, so it falls to base metal. I classed it as other articles of iron or steel on the assumption that the steel messenger and weights give it its essential character; if the weights are cast, 7325, or if aluminum predominates, 7616, could apply.",
+   "status": "ok"
+  },
+  {
+   "id": "N359784-1",
+   "run": 0,
+   "inputTokens": 1819,
+   "outputTokens": 552,
+   "cacheReadTokens": 0,
+   "code": "9403.20.0086",
+   "confidence": "medium",
+   "reason": "This is a floor-standing metal (aluminum) storage rack for bakers' goods, which is non-household metal furniture of heading 9403.20; being unassembled does not change that under GRI 2(a). It follows the 2025 aluminum bakery rack ruling N355180 (9403.20.0086), though I am inferring that the current statistical split turns on the aluminum material rather than on whether the rack is assembled.",
+   "status": "ok"
+  },
+  {
+   "id": "N360151-1",
+   "run": 0,
+   "inputTokens": 1733,
+   "outputTokens": 1377,
+   "cacheReadTokens": 0,
+   "code": "8703.80.0020",
+   "confidence": "low",
+   "reason": "This is a fully enclosed, two-seat, three-wheeled vehicle built to carry people and driven only by an electric motor. That points to heading 8703, subheading 8703.80, rather than a motorcycle-type tricycle in 8711. The statistical suffix is uncertain: it is assumed from the lower range implied by the small 14 kWh battery, and precedent N358797 placed a low-speed personnel carrier in 8703.90.0100.",
+   "status": "ok"
+  },
+  {
+   "id": "N360779-1",
+   "run": 0,
+   "inputTokens": 1863,
+   "outputTokens": 633,
+   "cacheReadTokens": 0,
+   "code": "8431.49.9020",
+   "confidence": "medium",
+   "reason": "The QQ40 is a quick coupler for attaching tools to an excavator, so it is a part suitable for use solely or principally with machinery of heading 8429 and falls in 8431.49; following N240343 (Wedgelock Coupler), it goes under 8431.49.9020. The hydraulic connection block and electronic controls are integral components of the coupler system and do not change its character as an excavator part.",
+   "status": "ok"
+  },
+  {
+   "id": "N361582-1",
+   "run": 0,
+   "inputTokens": 1582,
+   "outputTokens": 871,
+   "cacheReadTokens": 0,
+   "code": "9403.20.0078",
+   "confidence": "medium",
+   "reason": "Under GRI 3(b), the floor-standing steel-framed storage locker gives this kit its essential character, which puts it in 9403.20 as metal furniture. I used the locker suffix .0078 from N360710; this differs from the ozone bag kits (8543.70), where the generator dominated because the bag is a mere container.",
+   "status": "ok"
+  }
+ ]
+}
