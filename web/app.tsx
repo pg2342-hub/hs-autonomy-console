@@ -274,7 +274,7 @@ function App() {
             <p>Node 22. The replay and page need no API key.</p>
             <pre>npm ci{"\n"}npm test{"\n"}npm run report{"\n"}npm run build-page</pre>
           </div>
-          <div><a className="pill" href="https://github.com/pg2342-hub/hs-autonomy-console">Code on GitHub</a></div>
+          <div><a className="pill" href="https://github.com/pg2342-hub/tariff-autonomy-console">Code on GitHub</a></div>
         </aside>
       </div>
     </>

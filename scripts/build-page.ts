@@ -6,7 +6,7 @@
 import { build } from "esbuild";
 import { readFileSync, writeFileSync } from "node:fs";
 
-const REPO = "hs-autonomy-console";
+const REPO = "tariff-autonomy-console";
 const SITE = "https://pranavgudise.dev/";
 const MARK =
   '<svg class="demo-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/>' +

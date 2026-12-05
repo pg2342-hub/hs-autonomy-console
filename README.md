@@ -1,6 +1,6 @@
 # Tariff classification autonomy console
 
-Demo page: https://pranavgudise.dev/hs-autonomy-console/
+Demo page: https://pranavgudise.dev/tariff-autonomy-console/
 
 A customs classification operator runs in shadow on 300 real CBP rulings, and the console decides, product category by product category, when it has earned the right to classify without a person checking. A category goes autonomous only after it keeps landing on the same 8-digit duty line as CBP. Once it is out on its own, guardrails send doubtful decisions back to a person and audits hand the category back when it starts missing. On this public data no category clears the shipped bar, so those brakes only show up under the looser comparison rules on the demo page.
 
